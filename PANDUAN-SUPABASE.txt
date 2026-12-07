@@ -1,0 +1,45 @@
+PANDUAN SINGKAT — WEBSITE PT YIH QUAN + SUPABASE
+
+ISI PAKET
+- index.html, style.css, script.js: website yang sudah disambungkan ke Supabase.
+- supabase-config.js: tempat mengisi Project URL dan Publishable Key.
+- supabase-realtime.sql: SQL tambahan untuk mengaktifkan live updates.
+- folder jpgyq: gambar dan logo asli website.
+
+LANGKAH 1 — ISI KONEKSI SUPABASE
+Buka supabase-config.js menggunakan Notepad.
+Ganti:
+  url: "TEMPEL_PROJECT_URL_DI_SINI"
+dengan Project URL dasar, contoh format:
+  https://PROJECT-REF.supabase.co
+Jangan tambahkan /rest/v1/ di belakang.
+
+Ganti:
+  publishableKey: "TEMPEL_SB_PUBLISHABLE_KEY_DI_SINI"
+dengan key yang diawali sb_publishable_.
+JANGAN gunakan sb_secret_ atau service_role key.
+Simpan file.
+
+LANGKAH 2 — AKTIFKAN REALTIME
+Di Supabase > SQL Editor > New query, buka file supabase-realtime.sql,
+salin seluruh isinya, tempel di SQL Editor, lalu klik Run.
+Hasil yang diharapkan: Success.
+
+LANGKAH 3 — UPLOAD WEBSITE
+Ekstrak ZIP. Upload isi folder website ke repository GitHub yang dihubungkan
+ke Netlify (index.html harus berada di root publik website).
+Pastikan file supabase-config.js ikut ter-upload.
+
+LANGKAH 4 — LOGIN ADMIN
+Buka link Netlify. Klik Login Admin.
+Masukkan email dan password akun Supabase Auth yang sudah dibuat.
+Akun tersebut harus sudah memiliki role 'admin' di tabel user_roles.
+
+CATATAN
+- Karyawan membuka link website biasa; tidak perlu login untuk melihat data.
+- Admin login menggunakan akun Supabase Auth.
+- Data tersimpan di tabel public.production_records.
+- Kebijakan RLS mengizinkan pembacaan publik dan membatasi tulis/hapus hanya ke user_roles.role = 'admin'.
+- Jangan pernah menaruh sb_secret_ atau service_role key di website.
+- Data lama di localStorage perangkat admin akan ditawarkan untuk dipindahkan jika database online masih kosong.
+- Jangan menghapus atau mengganti project Supabase sebelum proses migrasi data lama selesai.

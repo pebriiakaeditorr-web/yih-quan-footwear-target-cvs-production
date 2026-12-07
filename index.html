@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target Production Converse - PT Yih Quan Footwear Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="jpgyq/LOGO LAI YIH GROUP-Photoroom.png" alt="Logo PT Yih Quan">
+        </div>
+
+        <div class="titles">
+            <h1>PT YIH QUAN FOOTWEAR INDONESIA</h1>
+            <p>
+                Kaveling III-14, III-18, III-19, III-20,
+                Desa Kedawung, Kecamatan Banyuputih,
+                Kabupaten Batang, Jawa Tengah 51281
+            </p>
+        </div>
+
+        <div class="hright">
+            <div class="clockbox">
+                <div id="clockNow">--:--:--</div>
+                <div id="dateNow">-</div>
+            </div>
+            <button class="btn btn-primary" id="btnLogin">Login Admin</button>
+        </div>
+    </header>
+
+    <div class="viewer-banner" id="viewerBanner"></div>
+
+    <nav>
+        <button class="navbtn active" data-tab="home">Home</button>
+        <button class="navbtn" data-tab="stitching">Stitching</button>
+        <button class="navbtn" data-tab="assembly">Assembly</button>
+        <button class="navbtn" data-tab="report">Laporan Akhiran</button>
+        <span class="datewrap">
+            <input type="date" id="datePick">
+        </span>
+    </nav>
+
+    <div class="toolbar" id="toolbar">
+        <button class="btn btn-blue" id="btnShare">Buat Link Karyawan</button>
+        <button class="btn btn-primary" id="btnPrint">Cetak Laporan</button>
+        <button class="btn btn-ghost" id="btnExport">Export Data</button>
+        <button class="btn btn-ghost" id="btnImport">Import Data</button>
+        <button class="btn btn-red" id="btnResetDay">Reset Hari Ini</button>
+        <button class="btn btn-ghost" id="btnPass">Ganti Password</button>
+        <button class="btn btn-red" id="btnLogout">Logout</button>
+        <input type="file" id="fileImport" accept=".json" style="display:none">
+    </div>
+
+    <main>
+        <!-- HOME -->
+        <section class="tab show" id="tab-home">
+            <h2>Home Dashboard Converse Production</h2>
+            <p class="sub">Rekap tanggal: <b id="h-date2">-</b></p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="lbl">Stitching — Target Hari Ini</div>
+                    <div class="big" id="h-st-t">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Stitching — Output</div>
+                    <div class="big" id="h-st-o">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Stitching — Capaian</div>
+                    <div class="big" id="h-st-p">0%</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Assembly — Target Hari Ini</div>
+                    <div class="big" id="h-as-t">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Assembly — Output</div>
+                    <div class="big" id="h-as-o">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Assembly — Capaian</div>
+                    <div class="big" id="h-as-p">0%</div>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="lbl">Jadwal Hari Ini</div>
+                    <div class="big" id="h-sched" style="font-size:16px">-</div>
+                    <div class="hint">
+                        Senin & Selasa lembur 3 jam • Hari lain 2 jam
+                        (bisa di-override per line)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="lbl">Admin Production</div>
+                    <div class="profile">
+                        <div class="avatar">
+                            <img src="jpgyq/WhatsApp Image 2026-11-27 at 16.01.25.jpeg" alt="Foto Admin">
+                        </div>
+                        <div>
+                            <b>Febri Anasukha</b>
+                            <div class="hint">
+                                Admin Production Office<br>
+                                Rekap Target Harian
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="lbl">Cara Pakai</div>
+                    <div class="hint" style="margin-top:8px;font-size:12.5px;line-height:1.7">
+                        • Karyawan: hanya melihat rekap (view-only).<br>
+                        • Admin: login untuk mengisi data produksi.<br>
+                        • Input, Output, dan Scan PPC tersedia di Assembly.<br>
+                        • Repro dan WIP hanya diisi pada bagian Stitching.<br>
+                        • Target/hari = target per jam × (8 jam + lembur).<br>
+                        • Contoh: 160 × (8+2) = <b>1.600 pcs/hari</b>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STITCHING -->
+        <section class="tab" id="tab-stitching">
+            <h2>Stitching</h2>
+            <p class="sub">
+                Tanggal: <b id="st-date"></b>
+                • Target/hari = Target/jam × Total jam kerja
+            </p>
+
+            <div class="tblwrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Target /Jam</th>
+                            <th>Lembur (Jam)</th>
+                            <th>Total Jam</th>
+                            <th>Target /Hari</th>
+                            <th>Output</th>
+                            <th>Scan PPC</th>
+                            <th>Repro</th>
+                            <th>WIP</th>
+                            <th>% Capaian</th>
+                            <th>Gap</th>
+                            <th>Status</th>
+                            <th>Remarks / Alasan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb-stitching"></tbody>
+                    <tfoot>
+                        <tr class="totrow">
+                            <td class="line-td">TOTAL</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td id="tot-stitching-target">0</td>
+                            <td id="tot-stitching-out">0</td>
+                            <td id="tot-stitching-scan">0</td>
+                            <td id="tot-stitching-repro">0</td>
+                            <td id="tot-stitching-wip">0</td>
+                            <td class="pct" id="tot-stitching-pct">0%</td>
+                            <td id="tot-stitching-gap">0</td>
+                            <td colspan="2">-</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="note">
+                <b>Aturan lembur otomatis:</b>
+                Senin & Selasa = <b>3 jam</b>, hari lain = <b>2 jam</b>
+                (di atas 8 jam kerja). Kolom lembur boleh diisi manual untuk override.
+                Contoh: target/jam 160 × (8+2) = <b>1.600 pcs/hari</b>.
+            </div>
+        </section>
+
+        <!-- ASSEMBLY -->
+        <section class="tab" id="tab-assembly">
+            <h2>Assembly</h2>
+            <p class="sub">
+                Tanggal: <b id="as-date"></b>
+                • Target/hari = Target/jam × Total jam kerja
+            </p>
+
+            <div class="tblwrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Target /Jam</th>
+                            <th>Lembur (Jam)</th>
+                            <th>Total Jam</th>
+                            <th>Target /Hari</th>
+                            <th>Input</th>
+                            <th>Output</th>
+                            <th>Scan PPC</th>
+                            <th>% Capaian</th>
+                            <th>Gap</th>
+                            <th>Status</th>
+                            <th>Remarks / Alasan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb-assembly"></tbody>
+                    <tfoot>
+                        <tr class="totrow">
+                            <td class="line-td">TOTAL</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td id="tot-assembly-target">0</td>
+                            <td id="tot-assembly-input">0</td>
+                            <td id="tot-assembly-out">0</td>
+                            <td id="tot-assembly-scan">0</td>
+                            <td class="pct" id="tot-assembly-pct">0%</td>
+                            <td id="tot-assembly-gap">0</td>
+                            <td colspan="2">-</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="note">
+                <b>Aturan lembur otomatis:</b>
+                Senin & Selasa = <b>3 jam</b>, hari lain = <b>2 jam</b>.
+                Isi <b>Remarks</b> bila output kurang dari target.
+                Contoh: target/jam 120 dapat 100 = kurang <b>16,7%</b>.
+            </div>
+        </section>
+
+        <!-- LAPORAN AKHIRAN -->
+        <section class="tab" id="tab-report">
+            <h2>Laporan Akhiran Harian</h2>
+            <p class="sub" id="r-date"></p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="lbl">Total Target (2 Dept)</div>
+                    <div class="big" id="r-t">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Total Output Line</div>
+                    <div class="big" id="r-o">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Capaian</div>
+                    <div class="big" id="r-p">0%</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Total Scan PPC</div>
+                    <div class="big" id="r-s">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Total Repro (Stitching)</div>
+                    <div class="big" id="r-r">0</div>
+                </div>
+                <div class="card">
+                    <div class="lbl">Total WIP (Stitching)</div>
+                    <div class="big" id="r-w">0</div>
+                </div>
+            </div>
+
+            <h3>Stitching</h3>
+            <div class="tblwrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Target</th>
+                            <th>Output</th>
+                            <th>Scan PPC</th>
+                            <th>Repro</th>
+                            <th>WIP</th>
+                            <th>% Capaian</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rb-stitching"></tbody>
+                </table>
+            </div>
+
+            <h3>Assembly</h3>
+            <div class="tblwrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Target</th>
+                            <th>Input Assembly</th>
+                            <th>Output Assembly</th>
+                            <th>Scan PPC</th>
+                            <th>% Capaian</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rb-assembly"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 PT Yih Quan Footwear Indonesia
+        Converse Production Building
+    </footer>
+
+    <!-- MODAL LOGIN -->
+    <div class="overlay" id="loginOverlay">
+        <form class="modal" id="loginForm">
+            <h3>Login Admin</h3>
+            <p>Masukkan email dan password akun admin Supabase.</p>
+            <input
+                type="email"
+                id="emailInput"
+                placeholder="Email admin"
+                autocomplete="username"
+                required
+            >
+            <input
+                type="password"
+                id="passInput"
+                placeholder="Password admin"
+                autocomplete="current-password"
+            >
+            <div class="mrow">
+                <button
+                    type="button"
+                    class="btn"
+                    id="btnCancel"
+                    style="background:#e2e8f0;color:#083615"
+                >Batal</button>
+                <button type="submit" class="btn btn-primary">Masuk</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
